@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Student</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Student Management System</h1>
+    <p class="subtitle">Add Student Details 🎓</p>
+
+    <div class="nav-links">
+      <a href="add.html" class="active">Add Student</a>
+      <a href="view.html">View Students</a>
+    </div>
+
+    <div class="form-card">
+      <h2>Add New Student</h2>
+      <input type="text" id="name" placeholder="Name">
+      <input type="number" id="age" placeholder="Age">
+      <input type="text" id="course" placeholder="Course">
+      <button onclick="addStudent()">Save Student</button>
+      <button class="secondary" onclick="resetForm()">Clear</button>
+      <p id="msg" class="success-msg"></p>
+    </div>
+  </div>
+
+<script>
+const API_URL = "http://localhost:8080/api/students";
+
+function addStudent() {
+  const name = document.getElementById("name").value;
+  const age = document.getElementById("age").value;
+  const course = document.getElementById("course").value;
+  const msg = document.getElementById("msg");
+
+  if (!name || !age || !course) {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, age, course })
+  }).then(() => {
+    msg.textContent = "Student Added Successfully!";
+    resetForm();
+  });
+}
+
+function resetForm() {
+  document.getElementById("name").value = "";
+  document.getElementById("age").value = "";
+  document.getElementById("course").value = "";
+}
+</script>
+
+</body>
+</html>

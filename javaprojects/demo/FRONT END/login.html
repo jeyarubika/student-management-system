@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Chinmaya Vidyalaya</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-wrapper">
+    <div class="login-card">
+  <div class="login-logo-circle">🎓</div>
+  <h1>CHINMAYA VIDYALAYA</h1>
+  <p class="school-address">P.A.C. Ramasamy Raja Education Charity Trust<br>PSK Nagar &amp; Ilanthope, Rajapalayam - 626117</p>
+  <p class="subtitle">Student Management System</p>
+  ...
+      <h1>CHINMAYA VIDYALAYA</h1>
+      <p class="school-address">P.A.C. Ramasamy Raja Education Charity Trust<br>PSK Nagar &amp; Ilanthope, Rajapalayam - 626117</p>
+      <p class="subtitle">Student Management System</p>
+
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <p id="errorMsg" class="error-msg"></p>
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+<script>
+function login() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (username === "" || password === "") {
+    errorMsg.textContent = "Please enter username and password!";
+    return;
+  }
+
+  window.location.href = "add.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Students</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Student Management System</h1>
+    <p class="subtitle">Student List 🎓</p>
+
+    <div class="nav-links">
+      <a href="add.html">Add Student</a>
+      <a href="view.html" class="active">View Students</a>
+    </div>
+
+    <div class="table-card">
+      <h2>All Students</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+const API_URL = "http://localhost:8080/api/students";
+
+window.onload = loadStudents;
+
+function loadStudents() {
+  fetch(API_URL)
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById("studentTableBody");
+      tbody.innerHTML = "";
+      data.forEach(student => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.course}</td>
+            <td>
+              <button class="delete-btn" onclick="deleteStudent(${student.id})">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+    });
+}
+
+function deleteStudent(id) {
+  if (confirm("Delete this student?")) {
+    fetch(`${API_URL}/${id}`, { method: "DELETE" })
+      .then(() => loadStudents());
+  }
+}
+</script>
+
+</body>
+</html>
